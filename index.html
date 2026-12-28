@@ -1,14 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" type="text/css" href="css/style.css">
-  <link rel="stylesheet" type="text/css" href="css/style.css">
-  <title>Fandom Parking</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find and list event parking near concerts, stadiums, and arenas with Fandom Parking.">
+  <meta property="og:title" content="Fandom Parking — Event &amp; Venue Parking">
+  <meta property="og:description" content="Find and list affordable, convenient parking near your favorite events.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.fandomparking.com/">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Fandom Parking — Event &amp; Venue Parking</title>
 </head>
 <body>
   <header>
     <h1>Fandom Parking</h1>
-    <nav>
+    <nav aria-label="Primary">
       <ul class="navbar">
         <li><a href="#about">About</a></li>
         <li><a href="#features">Features</a></li>
@@ -16,11 +22,13 @@
       </ul>
     </nav>
   </header>
-  <main>
+
+  <main id="main-content">
     <section id="about">
       <h2>About Fandom Parking</h2>
       <p>Fandom Parking is an app that helps event attendees find and list parking spots near their favorite events. Whether you're going to a concert, sporting event, or any other kind of gathering, Fandom Parking makes it easy to find a convenient and affordable spot to park.</p>
     </section>
+
     <section id="features">
       <h2>Features</h2>
       <ul>
@@ -30,17 +38,29 @@
         <li>Secure payment processing through the app</li>
       </ul>
     </section>
+
     <section id="download">
       <h2>Download Fandom Parking</h2>
-      <p>Fandom Parking will be available for download in the App Store and Google Play. The buttons below will be links to download the app for your device.</p>
+      <p>Fandom Parking is in development for iOS and Android. Store links will go live at launch—join the waitlist below to get notified or inquire about hosting spots.</p>
       <div class="download-buttons">
-        <a href="#" class="app-store-button">App Store</a>
-        <a href="#" class="google-play-button">Google Play</a>
+        <a href="#waitlist" class="app-store-button" aria-label="Join iOS App Store waitlist">App Store (Soon)</a>
+        <a href="#waitlist" class="google-play-button" aria-label="Join Google Play waitlist">Google Play (Soon)</a>
       </div>
+
+      <form id="waitlist" action="https://formspree.io/f/your-form-id" method="POST" style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;">
+        <label for="waitlist-email" class="visually-hidden">Email address</label>
+        <input id="waitlist-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" style="min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid #d8dee6; border-radius: 8px; min-width: 14rem;">
+        <select name="role" aria-label="I am interested as" style="min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid #d8dee6; border-radius: 8px;">
+          <option value="driver">Event Attendee</option>
+          <option value="host">Spot Host</option>
+        </select>
+        <button type="submit" style="min-height: 44px; padding: 0.5rem 1.1rem; border: 0; border-radius: 8px; background: #1f2937; color: #fff; font-weight: 600; cursor: pointer;">Notify Me</button>
+      </form>
     </section>
   </main>
+
   <footer>
-    <p>&copy; 2021 Daniel Pistorino. dppistorino@gmail.com</p>
+    <p>&copy; 2026 Daniel Pistorino &middot; <a href="mailto:dppistorino@gmail.com">dppistorino@gmail.com</a></p>
   </footer>
 </body>
 </html>
