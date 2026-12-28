@@ -1,94 +1,137 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #181a1f;
+  --muted: #525866;
+  --accent: #1f2937;
+  --accent-hover: #374151;
+  --border: #d8dee6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
   margin: 0;
   padding: 0;
 }
 
 header {
-  background-color: #333;
+  background: var(--accent);
   color: #fff;
-  padding-top: 20px;
+  padding: 1.5rem 1rem 0;
   text-align: center;
 }
 
 header h1 {
-  margin: 0;
-  font-size: 32px;
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
 }
 
 nav {
-  background-color: #eee;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 
-nav ul {
+.navbar {
   list-style: none;
-  padding: .5em .5em;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  max-width: 960px;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-nav li {
-  margin: .1em .1em;
-  padding: .3em .3em;
-  border-radius: .8em;
-  background-color: #888;
-}
-
-nav a {
-  color: #333;
+.navbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 18px;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-nav a:hover {
-  color: rgb(235, 235, 235);
+.navbar a:hover,
+.navbar a:focus-visible {
+  background: var(--accent);
+  color: #fff;
 }
-
-nav li:hover {
-  background-color: #444;
-  transition-duration: 1.3s;
-  color: white;
-}
-
 
 main {
-  padding: .6em;
-}
-
-main h2 {
-  margin: .6em 0 10
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
 }
 
 main section {
-  margin: .6em 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+main h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.35rem;
+}
+
+main p,
+main li {
+  color: var(--muted);
 }
 
 .download-buttons {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   justify-content: center;
-  align-items: center;
+  margin-top: 1rem;
 }
 
 .app-store-button,
 .google-play-button {
-  display: inline-block;
-  width: 7em;
-  height: 2.3em;
-  background-color: #333;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 11rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  background: var(--accent);
   color: #fff;
-  text-align: center;
-  line-height: 2.3em;
-  border-radius: .7em;
-  margin: 0 .3em;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 180ms ease;
 }
 
 .app-store-button:hover,
-.google-play-button:hover {
-  background-color: #444;
+.google-play-button:hover,
+.app-store-button:focus-visible,
+.google-play-button:focus-visible {
+  background: var(--accent-hover);
 }
 
 footer {
-  background-color: #eee;
-  padding: .67em;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  padding: 1.25rem 1rem;
   text-align: center;
+  font-size: 0.95rem;
 }
+```[cite: 3, 4]
+
+Would you like a matching `index.html` update that wires up a simple waitlist/host-interest form next?
