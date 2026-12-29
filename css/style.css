@@ -72,6 +72,47 @@ html[data-audience="host"] [data-audience="driver"] {
   display: none !important;
 }
 
+/* Promo Banner */
+.promo-banner {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.16));
+  border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+  font-size: 0.86rem;
+}
+
+.promo-inner {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.5rem 1.25rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.promo-tag {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0b0f19;
+}
+
+.promo-inner a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.promo-inner a:hover {
+  text-decoration: underline;
+}
+
 /* Header & Nav */
 .site-header {
   position: sticky;
@@ -406,6 +447,7 @@ h1, h2, h3 {
 }
 .spot-card h3 { font-size: 1.1rem; }
 .spot-price { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.spot-price.is-free { color: #34d399; }
 .spot-meta { color: var(--muted); font-size: 0.88rem; margin: 0.45rem 0 0.85rem; }
 .spot-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .spot-tags span {
