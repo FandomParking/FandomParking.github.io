@@ -687,6 +687,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer;
   margin-top: 2rem;
 }
 
+.legal-doc h2 {
+  font-size: 1.15rem;
+  margin: 1.35rem 0 0.45rem;
+}
+.legal-doc h2:first-child { margin-top: 0; }
+.legal-doc a { color: var(--accent); text-decoration: none; }
+.legal-doc a:hover { text-decoration: underline; }
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-audience="driver">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("mode");
+        var saved = localStorage.getItem("fp_audience");
+        var mode = (q === "host" || q === "driver") ? q : (q === "attendee" ? "driver" : (saved === "host" ? "host" : "driver"));
+        document.documentElement.setAttribute("data-audience", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="Draft Terms of Service and Liability Waiver for Fandom Parking (pending final legal review before launch).">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Terms &amp; Waiver — Fandom Parking</title>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Fandom Parking Home">
+        <span class="brand-mark">P</span>
+        <span>Fandom<span class="accent">Parking</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="navbar">
+          <li data-audience="driver"><a href="demo.html">Live Demo</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li data-audience="host"><a href="index.html#calculator">Host Earnings</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#download" class="nav-cta">Join Waitlist</a></li>
+        </ul>
+      </nav>
+      <div class="nav-mode-switch" role="group" aria-label="Switch between attendee and host views">
+        <button type="button" class="nav-mode-btn active" data-mode="driver" aria-pressed="true">Attendee</button>
+        <button type="button" class="nav-mode-btn" data-mode="host" aria-pressed="false">Host</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section page-section">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="pill-badge">Draft &middot; Pending Attorney Review</span>
+          <h1>Terms of Service &amp; <span class="accent">Waiver</span></h1>
+          <p>Effective version: <code>2026-12-draft-1</code>. Final terms, liability waivers, and indemnification language will be finalized by licensed legal counsel before launch.</p>
+        </div>
+
+        <article class="feature-card legal-doc">
+          <h2>1. Marketplace Role</h2>
+          <p>Fandom Parking is a marketplace connecting independent property hosts with event attendees seeking temporary parking. Fandom Parking does not own, operate, or inspect parked vehicles or listed properties beyond optional verification checks.</p>
+
+          <h2>2. Fees &amp; Booking Approval</h2>
+          <p>Paid bookings use a 12% split platform fee (6% host / 6% attendee, subject to a $1.50 minimum total fee floor), with the attendee portion included in the displayed upfront total. Free ($0) community promo spaces incur zero fees. Reservations default to host approval before payment capture.</p>
+
+          <h2>3. Cancellations &amp; Refunds</h2>
+          <p>Attendee cancellations are tiered: 100% refund at least 48 hours before the event, 50% refund 24–48 hours before, and no refund under 24 hours. Canceled events, host cancellations, and verified host no-shows receive a 100% refund.</p>
+
+          <h2>4. Liability, Compliance &amp; Indemnification</h2>
+          <p>Hosts are responsible for complying with local zoning, permit, and HOA rules and verifying appropriate insurance coverage. Exact risk-allocation, waiver, and indemnification provisions will be reviewed and finalized by a licensed attorney prior to public launch.</p>
+
+          <h2>5. Contact</h2>
+          <p>Reach out with questions through <a href="about.html">our About page</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="brand" aria-label="Fandom Parking Home">
+            <span class="brand-mark">P</span>
+            <span>Fandom<span class="accent">Parking</span></span>
+          </a>
+          <p>Verified event parking near stadiums, arenas, and concerts—built for both attendees and hosts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Attendee</h3>
+          <ul>
+            <li><a href="demo.html?mode=driver">Spot Finder Demo</a></li>
+            <li><a href="index.html?mode=driver#how-it-works">How It Works</a></li>
+            <li><a href="index.html?mode=driver#faq">Attendee FAQ</a></li>
+            <li><a href="index.html?mode=driver#download">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Host</h3>
+          <ul>
+            <li><a href="index.html?mode=host#calculator">Earnings Calculator</a></li>
+            <li><a href="index.html?mode=host#how-it-works">How It Works</a></li>
+            <li><a href="demo.html?mode=host">Listing Preview</a></li>
+            <li><a href="index.html?mode=host#faq">Host FAQ</a></li>
+            <li><a href="index.html?mode=host#download">Start Hosting</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Waiver</a></li>
+            <li><a href="index.html#download">Early Access</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Fandom Parking. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
