@@ -71,22 +71,28 @@ function renderMode(mode = "driver") {
 
 function initCalculator() {
   const priceInput = document.getElementById("calc-price");
+  const spacesInput = document.getElementById("calc-spaces");
   const eventsInput = document.getElementById("calc-events");
   if (!priceInput || !eventsInput) return;
 
   const update = () => {
     const price = Number(priceInput.value);
+    const spaces = spacesInput ? Number(spacesInput.value) : 1;
     const events = Number(eventsInput.value);
-    const monthly = price * events;
+    const monthly = price * spaces * events;
     const yearly = monthly * 12;
 
     document.getElementById("calc-price-val").textContent = `$${price}`;
+    if (spacesInput) {
+      document.getElementById("calc-spaces-val").textContent = spaces;
+    }
     document.getElementById("calc-events-val").textContent = events;
     document.getElementById("calc-monthly").textContent = `$${monthly.toLocaleString()}`;
     document.getElementById("calc-yearly").textContent = `$${yearly.toLocaleString()}`;
   };
 
   priceInput.addEventListener("input", update);
+  spacesInput?.addEventListener("input", update);
   eventsInput.addEventListener("input", update);
   update();
 }
@@ -180,9 +186,57 @@ function initScrollReveal() {
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 }
 
+function getInitialAudience() {
+  if (window.location.hash === "#calculator") return "host";
+  const attr = document.documentElement.getAttribute("data-audience");
+  if (attr === "host" || attr === "driver") return attr;
+  try {
+    return localStorage.getItem("fp_audience") === "host" ? "host" : "driver";
+  } catch {
+    return "driver";
+  }
+}
+
+function setAudience(mode) {
+  const normalized = mode === "host" ? "host" : "driver";
+  document.documentElement.setAttribute("data-audience", normalized);
+  try {
+    localStorage.setItem("fp_audience", normalized);
+  } catch {
+    // Ignore storage errors (e.g. private browsing restrictions)
+  }
+
+  document.querySelectorAll("[data-mode]").forEach((btn) => {
+    const isActive = btn.dataset.mode === normalized;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+
+  renderMode(normalized);
+
+  // Keep waitlist role select synced when the user switches views
+  const roleSelect = document.querySelector('#waitlist-form select[name="role"]');
+  if (roleSelect && roleSelect.value !== "both") {
+    roleSelect.value = normalized;
+  }
+
+  // Collapse FAQ answers whose items are now hidden so layout stays tidy
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const aud = item.getAttribute("data-audience");
+    if (aud && aud !== normalized) {
+      const btn = item.querySelector(".faq-q");
+      const answer = item.querySelector(".faq-a");
+      if (btn && answer) {
+        btn.setAttribute("aria-expanded", "false");
+        answer.style.maxHeight = "0px";
+      }
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderSpots();
-  renderMode("driver");
+  setAudience(getInitialAudience());
   initCalculator();
   initFaq();
   initModal();
@@ -204,14 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll("[data-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-mode]").forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
-      renderMode(btn.dataset.mode);
-    });
+    btn.addEventListener("click", () => setAudience(btn.dataset.mode));
   });
 });

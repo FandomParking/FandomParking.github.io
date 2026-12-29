@@ -1,8 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-audience="driver">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("mode");
+        var saved = localStorage.getItem("fp_audience");
+        var mode = (q === "host" || q === "driver")
+          ? q
+          : (q === "attendee" ? "driver" : (window.location.hash === "#calculator" || saved === "host" ? "host" : "driver"));
+        document.documentElement.setAttribute("data-audience", mode);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="Find and list affordable, convenient event parking near stadiums, arenas, and concerts with Fandom Parking.">
   <meta property="og:title" content="Fandom Parking — Event &amp; Venue Parking">
   <meta property="og:description" content="Skip the garage gridlock. Reserve verified event spots or turn your driveway into game-day income.">
@@ -20,19 +33,24 @@
 
   <header class="site-header">
     <div class="container nav-wrap">
-      <a href="#" class="brand" aria-label="Fandom Parking Home">
+      <a href="index.html" class="brand" aria-label="Fandom Parking Home">
         <span class="brand-mark">P</span>
         <span>Fandom<span class="accent">Parking</span></span>
       </a>
       <nav aria-label="Primary">
         <ul class="navbar">
-          <li><a href="#demo">Live Demo</a></li>
+          <li data-audience="driver"><a href="demo.html">Live Demo</a></li>
           <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#calculator">Host Earnings</a></li>
+          <li data-audience="host"><a href="#calculator">Host Earnings</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="#download" class="nav-cta">Join Waitlist</a></li>
         </ul>
       </nav>
+      <div class="nav-mode-switch" role="group" aria-label="Switch between attendee and host views">
+        <button type="button" class="nav-mode-btn active" data-mode="driver" aria-pressed="true">Attendee</button>
+        <button type="button" class="nav-mode-btn" data-mode="host" aria-pressed="false">Host</button>
+      </div>
     </div>
   </header>
 
@@ -41,55 +59,50 @@
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-content">
-        <span class="pill-badge">Coming soon to iOS &amp; Android</span>
-        <h1>Park closer.<br><span class="gradient-text">Leave faster.</span></h1>
-        <p class="hero-sub">
-          Find verified parking spots near concerts, stadiums, and arenas—or list your driveway or lot and earn on event nights.
-        </p>
-        <div class="hero-actions">
-          <a href="#demo" class="btn-primary">Try the Spot Finder</a>
-          <a href="#calculator" class="btn-secondary">Estimate Host Earnings</a>
-        </div>
-        <div class="hero-stats">
-          <div><strong>2–6 min</strong><span>Avg. walk to gate</span></div>
-          <div><strong>100%</strong><span>Upfront total price</span></div>
-          <div><strong>In-App</strong><span>Direct host messaging</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Live Venue & Spot Demo -->
-    <section id="demo" class="section reveal">
-      <div class="container">
-        <div class="section-head">
-          <h2>Interactive Spot Finder <span class="accent">Demo</span></h2>
-          <p>Filter sample event listings by category or venue name to preview how Fandom Parking works.</p>
-        </div>
-
-        <div class="demo-controls">
-          <div class="filter-pills" role="tablist" aria-label="Filter spots by event type">
-            <button type="button" class="filter-pill active" data-filter="all">All Events</button>
-            <button type="button" class="filter-pill" data-filter="sports">Pro Sports</button>
-            <button type="button" class="filter-pill" data-filter="concert">Concerts</button>
-            <button type="button" class="filter-pill" data-filter="college">College Game Day</button>
+        <div data-audience="driver">
+          <span class="pill-badge">Coming soon to iOS &amp; Android</span>
+          <h1>Park closer.<br><span class="gradient-text">Leave faster.</span></h1>
+          <p class="hero-sub">
+            Find verified parking spots near concerts, stadiums, and arenas—booked upfront with zero garage gridlock.
+          </p>
+          <div class="hero-actions">
+            <a href="demo.html" class="btn-primary">Try the Spot Finder</a>
+            <a href="#how-it-works" class="btn-secondary">How It Works</a>
           </div>
-          <label for="spot-search" class="visually-hidden">Search venues or amenities</label>
-          <input id="spot-search" type="search" placeholder="Search venue (e.g. Hard Rock, Kaseya)..." autocomplete="off">
+          <div class="hero-stats">
+            <div><strong>2–6 min</strong><span>Avg. walk to gate</span></div>
+            <div><strong>100%</strong><span>Upfront total price</span></div>
+            <div><strong>In-App</strong><span>Direct host messaging</span></div>
+          </div>
         </div>
 
-        <div id="spot-grid" class="spot-grid" aria-live="polite"></div>
+        <div data-audience="host">
+          <span class="pill-badge">Host early access coming soon</span>
+          <h1>List your space.<br><span class="gradient-text">Earn on event nights.</span></h1>
+          <p class="hero-sub">
+            Turn your driveway, yard, or private lot near stadiums and arenas into effortless game-day income.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn-primary">Estimate Host Earnings</a>
+            <a href="#how-it-works" class="btn-secondary">How It Works</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>Minutes</strong><span>To list your spot</span></div>
+            <div><strong>Your Rules</strong><span>Set prices &amp; hours</span></div>
+            <div><strong>Automatic</strong><span>Cashless in-app payouts</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Driver vs Host Mode Switcher -->
+    <!-- How It Works (switches with menu bar toggle) -->
     <section id="how-it-works" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <h2>Built for Both Sides of <span class="accent">Event Day</span></h2>
-          <div class="mode-switch" role="tablist" aria-label="Switch between attendee and host views">
-            <button type="button" class="mode-btn active" data-mode="driver" aria-selected="true">I'm Attending an Event</button>
-            <button type="button" class="mode-btn" data-mode="host" aria-selected="false">I Have a Spot to Rent</button>
-          </div>
+          <h2 data-audience="driver">How It Works for <span class="accent">Attendees</span></h2>
+          <p data-audience="driver">Skip circling the block and lock in a verified event-day spot in minutes.</p>
+          <h2 data-audience="host">How It Works for <span class="accent">Hosts</span></h2>
+          <p data-audience="host">Put your unused driveway, yard, or lot to work whenever events come to town.</p>
         </div>
 
         <div id="mode-content" class="features-grid"></div>
@@ -97,7 +110,7 @@
     </section>
 
     <!-- Host Earnings Calculator -->
-    <section id="calculator" class="section reveal">
+    <section id="calculator" class="section reveal" data-audience="host">
       <div class="container">
         <div class="calc-card">
           <div class="calc-info">
@@ -110,6 +123,14 @@
                 <strong id="calc-price-val">$30</strong>
               </div>
               <input id="calc-price" type="range" min="10" max="100" step="5" value="30">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="calc-spaces">Number of spaces</label>
+                <strong id="calc-spaces-val">1</strong>
+              </div>
+              <input id="calc-spaces" type="range" min="1" max="20" step="1" value="1">
             </div>
 
             <div class="slider-group">
@@ -144,14 +165,28 @@
         </div>
 
         <div class="faq-list">
-          <div class="faq-item">
+          <div class="faq-item" data-audience="driver">
             <button type="button" class="faq-q" aria-expanded="false">
               <span>How do I communicate with a parking host?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-a"><p>Every reservation includes built-in in-app messaging so attendees and hosts can coordinate arrival timing, entry gates, or special vehicle clearances without sharing personal phone numbers.</p></div>
           </div>
-          <div class="faq-item">
+          <div class="faq-item" data-audience="host">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can I set my own prices and rules as a host?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>Yes. You decide which events to list, what to charge per spot, vehicle size limits, tailgating policies, and arrival/departure windows—and approve drivers using in-app messaging.</p></div>
+          </div>
+          <div class="faq-item" data-audience="host">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>How do host payouts work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p>Payments are collected cashlessly inside the app when a driver books, so you never have to handle cash at the curb. Payouts are sent automatically after the event.</p></div>
+          </div>
+          <div class="faq-item" data-audience="driver">
             <button type="button" class="faq-q" aria-expanded="false">
               <span>How are payments handled?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
@@ -173,8 +208,10 @@
     <section id="download" class="section reveal">
       <div class="container narrow">
         <div class="cta-box">
-          <h2>Get Early Access to <span class="accent">Fandom Parking</span></h2>
-          <p>App Store and Google Play links will go live at launch. Drop your email to get notified first.</p>
+          <h2 data-audience="driver">Get Early Access to <span class="accent">Fandom Parking</span></h2>
+          <p data-audience="driver">App Store and Google Play links will go live at launch. Drop your email to get notified when event parking opens near you.</p>
+          <h2 data-audience="host">Start Hosting with <span class="accent">Fandom Parking</span></h2>
+          <p data-audience="host">Drop your email to get early access to host onboarding and list your driveway or lot ahead of launch.</p>
 
           <div class="download-buttons">
             <a href="#waitlist-form" class="store-btn">App Store (Soon)</a>
@@ -197,22 +234,47 @@
     </section>
   </main>
 
-  <!-- Pass Preview Modal -->
-  <div id="pass-modal" class="modal-backdrop" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" id="modal-close" class="modal-close" aria-label="Close preview">&times;</button>
-      <span class="pill-badge">Demo Pass Preview</span>
-      <h3 id="modal-title">Venue Name</h3>
-      <p id="modal-price" class="modal-price">$0</p>
-      <div class="mock-qr" aria-label="Simulated QR parking pass"></div>
-      <p class="modal-note">Sample UI preview only — no charge or reservation is created.</p>
-      <a href="#download" class="btn-primary modal-cta" id="modal-waitlist-btn">Join Launch Waitlist</a>
-    </div>
-  </div>
-
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 Daniel Pistorino &middot; <a href="mailto:dppistorino@gmail.com">dppistorino@gmail.com</a></p>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="brand" aria-label="Fandom Parking Home">
+            <span class="brand-mark">P</span>
+            <span>Fandom<span class="accent">Parking</span></span>
+          </a>
+          <p>Verified event parking near stadiums, arenas, and concerts—built for both attendees and hosts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Attendee</h3>
+          <ul>
+            <li><a href="demo.html?mode=driver">Spot Finder Demo</a></li>
+            <li><a href="index.html?mode=driver#how-it-works">How It Works</a></li>
+            <li><a href="index.html?mode=driver#faq">Attendee FAQ</a></li>
+            <li><a href="index.html?mode=driver#download">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Host</h3>
+          <ul>
+            <li><a href="index.html?mode=host#calculator">Earnings Calculator</a></li>
+            <li><a href="index.html?mode=host#how-it-works">How It Works</a></li>
+            <li><a href="demo.html?mode=host">Listing Preview</a></li>
+            <li><a href="index.html?mode=host#faq">Host FAQ</a></li>
+            <li><a href="index.html?mode=host#download">Start Hosting</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#download">Early Access</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Fandom Parking. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 

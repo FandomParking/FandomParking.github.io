@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-audience="driver">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("mode");
+        var saved = localStorage.getItem("fp_audience");
+        var mode = (q === "host" || q === "driver") ? q : (q === "attendee" ? "driver" : (saved === "host" ? "host" : "driver"));
+        document.documentElement.setAttribute("data-audience", mode);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="Learn about Fandom Parking, our mission to simplify event-day parking, and how to get in touch with the author.">
+  <meta property="og:title" content="About — Fandom Parking">
+  <meta property="og:description" content="Meet the creator behind Fandom Parking and reach out with questions, feedback, or partnership inquiries.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fandomparking.com/about.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>About — Fandom Parking</title>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Fandom Parking Home">
+        <span class="brand-mark">P</span>
+        <span>Fandom<span class="accent">Parking</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="navbar">
+          <li data-audience="driver"><a href="demo.html">Live Demo</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li data-audience="host"><a href="index.html#calculator">Host Earnings</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="index.html#download" class="nav-cta">Join Waitlist</a></li>
+        </ul>
+      </nav>
+      <div class="nav-mode-switch" role="group" aria-label="Switch between attendee and host views">
+        <button type="button" class="nav-mode-btn active" data-mode="driver" aria-pressed="true">Attendee</button>
+        <button type="button" class="nav-mode-btn" data-mode="host" aria-pressed="false">Host</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section page-section">
+      <div class="container narrow">
+        <div class="section-head">
+          <span class="pill-badge">About Us</span>
+          <h1>Built for Better <span class="accent">Event Days</span></h1>
+          <p>Fandom Parking connects concertgoers, sports fans, and local property owners to make event parking simpler, closer, and more transparent.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="feature-card">
+            <span class="feature-step">THE MISSION</span>
+            <h2>Park Closer, Stress Less</h2>
+            <p>
+              Event-day traffic shouldn't ruin the game or show. Our platform helps attendees reserve verified nearby spots with upfront pricing and in-app host messaging—while giving homeowners and lot owners an effortless way to earn from unused space.
+            </p>
+            <p>
+              The Fandom Parking iOS and Android apps are currently in active development.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-step">AUTHOR &amp; CONTACT</span>
+            <h2>Get in Touch</h2>
+            <dl class="about-details">
+              <div>
+                <dt>Author</dt>
+                <dd>Daniel Pistorino</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:dppistorino@gmail.com">dppistorino@gmail.com</a></dd>
+              </div>
+            </dl>
+            <p class="about-note">Have questions, venue suggestions, or early partnership ideas? Feel free to reach out anytime.</p>
+          </article>
+        </div>
+
+        <div class="about-actions">
+          <a href="demo.html" class="btn-primary" data-audience="driver">Try the Spot Finder</a>
+          <a href="index.html?mode=host#calculator" class="btn-primary" data-audience="host">Estimate Host Earnings</a>
+          <a href="index.html#download" class="btn-secondary">Join Waitlist</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="brand" aria-label="Fandom Parking Home">
+            <span class="brand-mark">P</span>
+            <span>Fandom<span class="accent">Parking</span></span>
+          </a>
+          <p>Verified event parking near stadiums, arenas, and concerts—built for both attendees and hosts.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Attendee</h3>
+          <ul>
+            <li><a href="demo.html?mode=driver">Spot Finder Demo</a></li>
+            <li><a href="index.html?mode=driver#how-it-works">How It Works</a></li>
+            <li><a href="index.html?mode=driver#faq">Attendee FAQ</a></li>
+            <li><a href="index.html?mode=driver#download">Join Waitlist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Host</h3>
+          <ul>
+            <li><a href="index.html?mode=host#calculator">Earnings Calculator</a></li>
+            <li><a href="index.html?mode=host#how-it-works">How It Works</a></li>
+            <li><a href="demo.html?mode=host">Listing Preview</a></li>
+            <li><a href="index.html?mode=host#faq">Host FAQ</a></li>
+            <li><a href="index.html?mode=host#download">Start Hosting</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#download">Early Access</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Fandom Parking. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
